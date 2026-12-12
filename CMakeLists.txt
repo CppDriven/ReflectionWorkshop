@@ -2,41 +2,12 @@ cmake_minimum_required(VERSION 4.5 FATAL_ERROR)
 
 project(ReflectionWokShop LANGUAGES CXX)
 
-set (CMAKE_CXX_STANDARD 26)
-set (CMAKE_CXX_EXTENSIONS OFF)
-set (CMAKE_CXX_STANDARD_REQUIRED ON)
-
-if(CMAKE_CXX_COMPILER_ID MATCHES Clang)
-set (MY_CXX_FLAGS
-    "-Wall \
-    -Wextra \
-    -Wnon-virtual-dtor \
-    -Wsuggest-override \
-    -pedantic \
-    -pedantic-errors"
-    )
-else()
-set (MY_CXX_FLAGS
-    "-Wall \
-    -Wextra \
-    -Werror \
-    -Wnon-virtual-dtor \
-    -Wsuggest-override \
-    -pedantic \
-    -pedantic-errors \
-    -freflection"
-    )
-endif()
-
-
-set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${MY_CXX_FLAGS}")
+add_compile_options(-freflection) # seems to give issues when we pu this in presets file --- cmake bug ??
 
 #unfortunately this is needed on windows, seems a lot of things are still stuck in the separate experimental library (this was created at the gcc 16.2 time frame)
 if(MINGW AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
     link_libraries(stdc++exp)
 endif()
-
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_subdirectory(ConstExprLoop)
 add_subdirectory(DefineStaticArray)

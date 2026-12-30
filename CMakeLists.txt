@@ -2,7 +2,28 @@ cmake_minimum_required(VERSION 4.5 FATAL_ERROR)
 
 project(ReflectionWokShop LANGUAGES CXX)
 
-add_compile_options(-freflection) # seems to give issues when we pu this in presets file --- cmake bug ??
+
+set (CMAKE_CXX_STANDARD 26)
+set (CMAKE_CXX_EXTENSIONS OFF)
+set (CMAKE_CXX_STANDARD_REQUIRED ON)
+
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+# warning policy for all, and some other needed options
+set(CMAKE_COMPILE_WARNING_AS_ERROR ON)
+add_compile_options(
+    -Wall
+    -Wextra
+    -Wpedantic
+    -Wconversion
+    -Wsign-conversion
+#    -Wshadow
+    -Wnon-virtual-dtor
+    -Wsuggest-override
+    -pedantic
+    -pedantic-errors
+    -freflection
+)
 
 #unfortunately this is needed on windows, seems a lot of things are still stuck in the separate experimental library (this was created at the gcc 16.2 time frame)
 if(MINGW AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")

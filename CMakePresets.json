@@ -1,94 +1,133 @@
 
 {
     "version": 13,
+
     "cmakeMinimumRequired": {
         "major": 4,
         "minor": 5,
-        "patch": 0
+        "patch": 2
     },
+
     "configurePresets": [
         {
-            "name": "gcc-base",
+            "name": "base",
             "hidden": true,
             "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}"
+        },
+
+        {
+            "name": "gcc",
+            "hidden": true,
+            "inherits": "base",
             "cacheVariables": {
-                "CMAKE_CXX_COMPILER": "g++",
-                "CMAKE_CXX_STANDARD_LIBRARY": "libstdc++"
+                "CMAKE_CXX_COMPILER": "g++"
             }
         },
+
         {
-            "name": "clang-base",
+            "name": "clang",
             "hidden": true,
-            "generator": "Ninja",
+            "inherits": "base",
             "cacheVariables": {
                 "CMAKE_CXX_COMPILER": "clang++",
                 "CMAKE_CXX_FLAGS": "-stdlib=libc++",
-                "CMAKE_CXX_STANDARD_LIBRARY": "libc++"
+                "CMAKE_EXE_LINKER_FLAGS": "-fuse-ld=lld",
+                "CMAKE_SHARED_LINKER_FLAGS": "-fuse-ld=lld",
+                "CMAKE_MODULE_LINKER_FLAGS": "-fuse-ld=lld"
             }
         },
+
         {
             "name": "gcc-debug",
             "displayName": "GCC Debug",
-            "inherits": "gcc-base",
-            "binaryDir": "${sourceDir}/build/gcc-debug",
+            "inherits": "gcc",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Debug"
             }
         },
+
         {
             "name": "gcc-release",
             "displayName": "GCC Release",
-            "inherits": "gcc-base",
-            "binaryDir": "${sourceDir}/build/gcc-release",
+            "inherits": "gcc",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release"
             }
         },
+
         {
             "name": "clang-debug",
             "displayName": "Clang Debug",
-            "inherits": "clang-base",
-            "binaryDir": "${sourceDir}/build/clang-debug",
+            "inherits": "clang",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Debug"
             }
         },
+
         {
             "name": "clang-release",
             "displayName": "Clang Release",
-            "inherits": "clang-base",
-            "binaryDir": "${sourceDir}/build/clang-release",
+            "inherits": "clang",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release"
             }
         }
     ],
+
     "buildPresets": [
         {
             "name": "gcc-debug",
+            "configurePreset": "gcc-debug"
+        },
+        {
+            "name": "gcc-release",
+            "configurePreset": "gcc-release"
+        },
+        {
+            "name": "clang-debug",
+            "configurePreset": "clang-debug"
+        },
+        {
+            "name": "clang-release",
+            "configurePreset": "clang-release"
+        }
+    ],
+
+    "testPresets": [
+        {
+            "name": "gcc-debug",
             "configurePreset": "gcc-debug",
-            "jobs": 0
+            "output": {
+                "outputOnFailure": true
+            }
         },
         {
             "name": "gcc-release",
             "configurePreset": "gcc-release",
-            "jobs": 0
+            "output": {
+                "outputOnFailure": true
+            }
         },
         {
             "name": "clang-debug",
             "configurePreset": "clang-debug",
-            "jobs": 0
+            "output": {
+                "outputOnFailure": true
+            }
         },
         {
             "name": "clang-release",
             "configurePreset": "clang-release",
-            "jobs": 0
+            "output": {
+                "outputOnFailure": true
+            }
         }
     ],
+
     "workflowPresets": [
         {
             "name": "gcc-debug",
-            "displayName": "GCC Debug Workflow",
             "steps": [
                 {
                     "type": "configure",
@@ -96,13 +135,16 @@
                 },
                 {
                     "type": "build",
+                    "name": "gcc-debug"
+                },
+                {
+                    "type": "test",
                     "name": "gcc-debug"
                 }
             ]
         },
         {
             "name": "gcc-release",
-            "displayName": "GCC Release Workflow",
             "steps": [
                 {
                     "type": "configure",
@@ -110,13 +152,16 @@
                 },
                 {
                     "type": "build",
+                    "name": "gcc-release"
+                },
+                {
+                    "type": "test",
                     "name": "gcc-release"
                 }
             ]
         },
         {
             "name": "clang-debug",
-            "displayName": "Clang Debug Workflow",
             "steps": [
                 {
                     "type": "configure",
@@ -125,12 +170,15 @@
                 {
                     "type": "build",
                     "name": "clang-debug"
+                },
+                {
+                    "type": "test",
+                    "name": "clang-debug"
                 }
             ]
         },
         {
             "name": "clang-release",
-            "displayName": "Clang Release Workflow",
             "steps": [
                 {
                     "type": "configure",
@@ -138,6 +186,10 @@
                 },
                 {
                     "type": "build",
+                    "name": "clang-release"
+                },
+                {
+                    "type": "test",
                     "name": "clang-release"
                 }
             ]

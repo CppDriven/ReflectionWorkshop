@@ -1,0 +1,13 @@
+{
+    "name": "C++26 Reflection Workshop",
+    "image": "ghcr.io/cppdriven/tumbleweedcpptools:latest",
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.cpptools",
+                "ms-vscode.cmake-tools"
+            ]
+        }
+    }
+}

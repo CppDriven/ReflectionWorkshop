@@ -1,7 +1,7 @@
 {
     "name": "C++26 Reflection Workshop",
     "image": "ghcr.io/cppdriven/tumbleweedcpptools:latest",
-
+    "initializeCommand": "echo 'Checking SELinux...' && if command -v getenforce >/dev/null 2>&1 || [ -x /usr/sbin/getenforce ]; then GETENFORCE=$(command -v getenforce || echo /usr/sbin/getenforce); if [ \"$($GETENFORCE)\" = \"Enforcing\" ]; then echo 'Applying SELinux container label'; chcon -Rt container_file_t '${localWorkspaceFolder}' || exit 1; fi; else echo 'SELinux not installed'; fi",
     "customizations": {
         "vscode": {
             "extensions": [
